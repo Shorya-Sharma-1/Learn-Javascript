@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input placeholder="name" class="js-name" onkeydown="
+        enterKey()">
+
+    <button onclick ="callName()">Submit</button>
+
+    <p class="js-line"></p>
+
+    <script>
+        function enterKey(){
+            if(event.key === 'Enter') {
+            callName();
+        }
+
+        }
+        function callName() {
+           const Name = document.querySelector('.js-name').value;
+
+           document.querySelector('.js-line')
+              .innerHTML = `Your name is : ${Name}`;
+        }
+    </script>
+</body>
+</html>

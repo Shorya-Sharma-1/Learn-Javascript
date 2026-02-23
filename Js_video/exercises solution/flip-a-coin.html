@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flip a Coin</title>
+</head>
+<body>
+    <button onclick="
+        computerFlip();
+        ">Coin</button>
+
+
+  <script>
+
+    const Coin = JSON.parse(localStorage.getItem(`coin`))||{
+         Tails :0,
+         Heads :0
+    };
+
+    function computerFlip(){
+      const randomNo = Math.random();
+
+      if(randomNo>=0 && randomNo<0.5 ){
+        Coin.Heads+= 1;
+        alert(`Heads
+Total heads = ${Coin.Heads} , Total Tails = ${Coin.Tails}`);
+        
+      }
+      else if(randomNo>=0.5 && randomNo<1 ){
+        Coin.Tails += 1;
+        alert(`Tails 
+Total heads = ${Coin.Heads} , Total Tails = ${Coin.Tails}`);
+      } 
+
+      localStorage.setItem(`coin`, JSON.stringify(Coin));
+
+      
+    }
+    
+
+
+  </script>
+    
+</body>
+</html>
